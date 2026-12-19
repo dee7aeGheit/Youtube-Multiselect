@@ -1,0 +1,55 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_state": "disabled"
+  },
+  "author": "Pollux",
+  "background": {
+    "service_worker": "multiselect.js"
+  },
+  "commands": {
+    "toggleMultiSelectMode": {
+      "description": "Turn Multiselect on/off",
+      "suggested_key": {
+        "default": "Ctrl+M"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "exclude_matches": [
+        "https://www.youtube.com/embed/*",
+        "https://www.youtube.com/error/*",
+        "https://www.youtube.com/howyoutubeworks/*",
+        "https://www.youtube.com/intl/*",
+        "https://www.youtube.com/kids/*",
+        "https://www.youtube.com/live_chat/*",
+        "https://www.youtube.com/pop-up-player/*",
+        "https://www.youtube.com/premium*"
+      ],
+      "js": [
+        "multiselect.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "description": "Move, sort, and copy videos in your playlists faster and easier.",
+  "manifest_version": 3,
+  "name": "Multiselect for YouTube (Local 4.10)",
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "version": "4.10",
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "minimum_chrome_version": "106"
+}

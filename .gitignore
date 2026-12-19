@@ -1,0 +1,9 @@
+# Local or exported files that should not be published
+*.log
+Multiselect_*_diagnostics_*.json
+msfy-diagnostics*.json
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db
